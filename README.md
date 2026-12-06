@@ -8,6 +8,20 @@ Currently this App performs following checks
 * make sure t1 is 3d
 * raise warning if t1 transformation matrix isn't unit matrix (identity matrix)
 
+## QC images
+
+After an App job (not after an upload), the validator also runs
+[brainlife/qc-render](https://github.com/brainlife/qc-render), which writes quality-control images to
+`secondary/qc/` with an index, `qc.json`:
+
+* `slices.png`: three axial and three coronal cuts, placed so that no image shows a face
+* `template.png`: the template's brain outline over the output, when the App names a template (for example ACPC
+  alignment to MNI152)
+* `input.png`: the output's region outlined on the App's input, when both share a grid (for example brain extraction)
+
+Comparisons read the App's own inputs and settings where they already are; nothing is copied. A QC problem is
+reported as a warning and never fails validation.
+
 This service is not meant to be executed outside Brainlife.
 
 In the future, this repo might be incooporated into to [brain-life/datatypes repo](https://github.com/brain-life/datatypes)

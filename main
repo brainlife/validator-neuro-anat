@@ -7,3 +7,7 @@ set -e
 
 singularity exec -e docker://brainlife/dipy:1.1.1 ./run.py
 
+# QC images and plots for App outputs (brainlife/qc-render): written to secondary/qc/; does nothing for uploads and
+# never fails validation
+singularity exec -e docker://brainlife/qc-render:0.1.0 qc-render anat . || true
+
