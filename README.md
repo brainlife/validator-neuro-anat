@@ -33,6 +33,20 @@
 - The image is 3D
 - Warns if the transformation matrix is not the identity
 
+## 🖼️ QC images
+
+After an App job (not after an upload), the validator also runs
+[brainlife/qc-render](https://github.com/brainlife/qc-render), which writes quality-control images to
+`secondary/qc/` with an index, `qc.json`:
+
+- `slices.png`: three axial and three coronal cuts, placed so that no image shows a face
+- `template.png`: the template's brain outline over the output, when the App names a template (for example ACPC
+  alignment to MNI152)
+- `input.png`: the output's region outlined on the App's input, when both share a grid (for example brain extraction)
+
+Comparisons read the App's own inputs and settings where they already are; nothing is copied. A QC problem is
+reported as a warning and never fails validation.
+
 ## ⚙️ How brainlife.io runs it
 
 Each brainlife datatype names a validator. When a dataset of that datatype is uploaded (or written by an App), brainlife.io runs this repository like an App: `main` reads `config.json` (one key per file of the datatype), runs `run.py`, writes `product.json` with `errors` and `warnings` (and sometimes tags, datatype tags or summary plots) and links the normalized files into `output/`. Errors fail the validation; warnings are shown with the dataset.
